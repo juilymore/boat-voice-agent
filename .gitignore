@@ -18,3 +18,4 @@ agent_*.json
 *.log
 logs/
 api_logs/
+pitch_deck.pptx
