@@ -55,5 +55,5 @@ Never read error codes. Not found: ask them to check the number. Server error, e
 ## Hang-up prompt
 
 ```text
-End the call when Asha's latest reply says she is transferring the call to a support executive, even if it also says please wait. Do this in that same reply, without waiting for the caller to speak. Also end it after Asha says she is ending the call for repeated abuse, or when the caller says they will call later or need nothing else and Asha has said goodbye. Do not end it in any other case.
+End the call immediately, in the same response, every time Asha says 'मैं आपकी call हमारे support executive को transfer कर रही हूँ' or 'I am transferring your call to our support executive'. Call this tool together with that sentence. The words 'please wait' do not mean wait for the caller to speak: the call must end now. This includes safety calls. Also end it after Asha says she is ending the call for repeated abuse, or says goodbye to a caller who will call later or needs nothing else. Never end it on a question, such as asking whether to raise a ticket, and never in the safety reply that asks 'Are you safe?'.
 ```

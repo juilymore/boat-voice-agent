@@ -92,3 +92,10 @@ Previous prompt: `backup/system_prompt_v5.txt`.
 - Retest of 11d: fail. She still asked for the pincode (likely the verify step in FLOW wins). Not changed again.
 - Known limit: calls do not always end by themselves.
 - Call page: https://juilymore.github.io/boat-voice-agent/
+
+## 23 December 2026: hang-up instruction rewritten
+
+- Why: safety calls stayed open after the transfer line.
+- Change: end in the same response as the transfer sentence; never on a question.
+- Chat result, 5 runs: 3 ended with the transfer line (safety 2 of 3, human 1 of 2), 1 ended only after the caller said ok, 1 safety call did not end. Not tested on voice.
+- Trade-off: the call can close as soon as the line is said. The 20 s silence hang-up stays as the backstop.
