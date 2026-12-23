@@ -1,6 +1,6 @@
 # boAt Warranty Asha
 
-**Call Asha:** https://juilymore.github.io/boat-voice-agent/ · [One-page note](one_pager/README.md)
+**Call Asha:** https://juilymore.github.io/boat-voice-agent/ · [One-page note](one_pager/README.md) · [Call recording](https://drive.google.com/file/d/1iQ5_1kkW5pW4lGYWe3V4ikcD7eJxmtaX/view)
 
 **Known limit:** calls do not always end by themselves. The 20 s silence hang-up is the backstop.
 

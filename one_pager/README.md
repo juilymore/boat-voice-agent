@@ -6,7 +6,7 @@ Juily More, Section A, Mesa School of Business. Case study on a mock API and moc
 
 **Call it:** https://juilymore.github.io/boat-voice-agent/
 
-**Recording:** not added yet.
+**Recording (91 seconds):** https://drive.google.com/file/d/1iQ5_1kkW5pW4lGYWe3V4ikcD7eJxmtaX/view
 
 **Latency.** Median 1.0 s, worst 2.3 s over 19 replies in three voice calls. This is from logs and leaves out the wait for the caller to finish. On an earlier call, measured from the recording with that wait, the median was 2.7 s and the worst 5.9 s.
 
