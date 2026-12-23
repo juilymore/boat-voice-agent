@@ -1,0 +1,20 @@
+.env
+.env.*
+__pycache__/
+
+# local only
+tools_local/
+backup/
+
+# exam brief, guidelines and any PDF
+*.pdf
+*brief*
+*guideline*
+*assignment*
+
+# raw agent exports and API logs
+*export*.json
+agent_*.json
+*.log
+logs/
+api_logs/

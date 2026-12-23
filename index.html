@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Call Asha, boAt warranty support</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f5f6; color: #16161a; line-height: 1.5; }
+  main { max-width: 28rem; margin: 0 auto; padding: 2rem 1.25rem; text-align: center; }
+  h1 { font-size: 1.5rem; margin: 0 0 1.5rem; }
+  bolna-widget { display: flex; justify-content: center; min-height: 4.5rem; }
+  .mic { margin: .75rem 0 0; font-weight: 600; }
+  #status { min-height: 1.5rem; margin: .5rem 0 0; color: #b3261e; }
+  section { text-align: left; background: #fff; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  li { margin-bottom: .35rem; }
+  footer { margin-top: 1.5rem; font-size: .85rem; color: #55555c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Call Asha, boAt warranty support</h1>
+
+  <bolna-widget
+    agent-id="85e52368-2542-47f0-84af-54a31fba7e96"
+    public-key="pk_5a7c5f4d44e72b6fa488656e70e424c8"
+    variant="card"
+    heading="Call Asha"
+    subheading="Tap to start or end the call"></bolna-widget>
+
+  <p class="mic">Please allow the microphone.</p>
+  <p id="status" role="status"></p>
+
+  <section>
+    <h2>Test script</h2>
+    <ol>
+      <li>Phone: <strong>9200000301</strong></li>
+      <li>Pincode: <strong>560102</strong></li>
+      <li>Say: <strong lang="hi-Latn">"Mere Airdopes mein sound nahi aa raha"</strong></li>
+      <li>Pickup: <strong>24 December, morning</strong></li>
+      <li>Confirm: <strong>yes</strong></li>
+    </ol>
+  </section>
+
+  <footer>Mesa School case study. Test data only. Not affiliated with boAt.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+<script>
+  const widget = document.querySelector("bolna-widget");
+  const status = document.getElementById("status");
+  widget.addEventListener("error", () => {
+    status.textContent = "The call could not start. Check the microphone permission and try again in a minute.";
+  });
+  widget.addEventListener("call-start", () => { status.textContent = ""; });
+</script>
+</body>
+</html>
