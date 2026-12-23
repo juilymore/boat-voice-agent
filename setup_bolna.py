@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parent
 API = "https://api.bolna.ai"
 NAME = "boAt Warranty Asha"
 WELCOME = "Hi, मैं आशा, boAt support से। अपना ten digit mobile number बताइए।"
-HANGUP_PROMPT = ("End the call only after the support executive transfer line, after ending for repeated abuse, "
-                 "or when the task is complete and the caller needs nothing else.")
+HANGUP_PROMPT = "End the call immediately, in the same response, every time Asha says 'मैं आपकी call हमारे support executive को transfer कर रही हूँ' or 'I am transferring your call to our support executive'. Call this tool together with that sentence. The words 'please wait' do not mean wait for the caller to speak: the call must end now. This includes safety calls. Also end it after Asha says she is ending the call for repeated abuse, or says goodbye to a caller who will call later or needs nothing else. Never end it on a question, such as asking whether to raise a ticket, and never in the safety reply that asks 'Are you safe?'."
 DRY = "--dry-run" in sys.argv
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -63,22 +62,22 @@ def load_tools():
 
 
 def pick_voice():
-    """A female Hindi Sarvam voice from the account's voice catalogue."""
+    """The live voice, ElevenLabs Turbo v2.5 "Tripti", looked up in the account's voice catalogue."""
     if DRY:
-        return {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3"}
+        return {"voice": "Tripti", "voice_id": "dry-run", "model": "eleven_turbo_v2_5"}
     code, cat = api("GET", "/api/v1/voice-config/tts?language=hi")
     if code != 200:
         sys.exit(f"Could not list voice providers: {code} {cat}")
-    prov = next(p for p in cat["providers"] if p["slug"] == "sarvam")
-    model = next(m for m in prov["models"] if m["model_id"] == "bulbul:v3")
+    prov = next(p for p in cat["providers"] if p["slug"] == "elevenlabs")
+    model = next(m for m in prov["models"] if m["model_id"] == "eleven_turbo_v2_5")
     q = urllib.parse.urlencode({"language": "hi", "provider_id": prov["id"], "model_id": model["id"], "page_size": 100})
     code, page = api("GET", "/api/v1/voice-config/tts/voices?" + q)
     if code != 200:
         sys.exit(f"Could not list voices: {code} {page}")
-    voices = page["items"]
-    female = [v for v in voices if (v.get("gender") or "").lower() == "female"]
-    v = next((v for v in female if v["name"].lower().startswith("priya")), (female or voices)[0])
-    return {"voice": v["name"], "voice_id": v["voice_id"], "model": "bulbul:v3"}
+    v = next((v for v in page["items"] if v["name"].lower().startswith("tripti")), None)
+    if not v:
+        sys.exit("Voice Tripti not found. Pick it in the dashboard.")
+    return {"voice": v["name"], "voice_id": v["voice_id"], "model": "eleven_turbo_v2_5"}
 
 
 def build(prompt):
@@ -97,7 +96,7 @@ def build(prompt):
                     "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
                                   "llm_config": {"provider": "openai", "model": "gpt-5.4-mini",
                                                  "temperature": 1, "max_tokens": 250}},
-                    "synthesizer": {"provider": "sarvam", "provider_config": voice, "stream": True,
+                    "synthesizer": {"provider": "elevenlabs", "provider_config": voice, "stream": True,
                                     "buffer_size": 250, "audio_format": "wav"},
                     "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "hi", "stream": True,
                                     "encoding": "linear16", "sampling_rate": 16000, "endpointing": 250,
@@ -110,12 +109,12 @@ def build(prompt):
                     "hangup_after_LLMCall": True,
                     "call_cancellation_prompt": HANGUP_PROMPT,
                     "call_hangup_message": "Thank you.",
-                    "incremental_delay": 450,
+                    "incremental_delay": 350,
                     "number_of_words_for_interruption": 2,
                     "check_if_user_online": True,
-                    "trigger_user_online_message_after": 10,
-                    "hangup_after_silence": 25,
-                    "call_terminate": 600,
+                    "trigger_user_online_message_after": 8,
+                    "hangup_after_silence": 20,
+                    "call_terminate": 300,
                 },
             }],
         },
@@ -152,7 +151,7 @@ def verify(agent_id, prompt):
         "transcriber deepgram nova-3 hi, endpointing 250": [tc["transcriber"].get(k) for k in
             ("provider", "model", "language", "endpointing")] == ["deepgram", "nova-3", "hi", 250],
         "Hindi voice": tc["synthesizer"]["provider_config"].get("language") == "hi",
-        "linear delay 450": cfg.get("incremental_delay") == 450,
+        "linear delay 350": cfg.get("incremental_delay") == 350,
         "2 words to interrupt": cfg.get("number_of_words_for_interruption") == 2,
         "user online detection on": cfg.get("check_if_user_online") is True,
         "final call message": cfg.get("call_hangup_message") == "Thank you.",

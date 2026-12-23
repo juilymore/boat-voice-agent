@@ -19,3 +19,4 @@ agent_*.json
 logs/
 api_logs/
 pitch_deck.pptx
+claude_code_chat.md
