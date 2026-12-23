@@ -99,3 +99,10 @@ Previous prompt: `backup/system_prompt_v5.txt`.
 - Change: end in the same response as the transfer sentence; never on a question.
 - Chat result, 5 runs: 3 ended with the transfer line (safety 2 of 3, human 1 of 2), 1 ended only after the caller said ok, 1 safety call did not end. Not tested on voice.
 - Trade-off: the call can close as soon as the line is said. The 20 s silence hang-up stays as the backstop.
+
+## 23 December 2026: read back mobile and pincode
+
+- Why: Juily heard no confirmation of the number or pincode on a call.
+- Change: before verifying, Asha repeats both digit by digit and waits for yes. A corrected number is repeated again. Safety calls skip it.
+- Chat result: read-back and yes passed; the first version verified after a second correction without a yes, so the line was tightened; one correction then passed. Smoke call was not asked to confirm. Not tested on voice.
+- Trade-off: one more turn on every verified call.
